@@ -639,3 +639,147 @@ c =_ m^e mod(n)
 c^7-6 mod 33
 
 c^d =_ m 
+
+
+
+
+
+
+Hibajavító kódolás{
+    
+    A kódszavak halmazát kódnak nevezzük
+
+    Fix hosszúságú kódszavakal foglalkozunk
+    0101 kódhoz 1010 kódot mérjük
+    
+    A legegyszerűbb hibakorlátozó kódkonstrukciók
+    közé tartozik az ismétléses-kód, ami esetén minden egyes kódszavat 
+        1<k-szor megismétlünk.
+    
+    Ismétléses kód:
+        Minden egyes karaktert k-szor tartalmaz
+        Ha k=3, akkor 010 -> 000111000
+
+
+    Hamming távolság
+
+    Kódszavakra:
+        Két n szó Hamming-távolságán azon pozíciók számát értjük,
+        ahol a két szó eltér egymástól
+
+        1010 1011 -> itt a hamming távolság 1
+
+    Egyenletes kódra:
+        Egy C egyenletes kód Hamming-Távolsága a PÁRONKÉNT különböző kódszavak
+        távolságának MINIMUMA
+
+        C = {0110, 1011, 1001}
+
+
+        d(0110, 1011) = 3
+        d(0110, 1001) = 2
+        d(1011, 1001) = 1
+
+        Így a d(C) = 1 
+
+
+    Hamming-súly
+    
+    Kódszavakra:
+
+        Egy C szó Hamming-súlya annak a csupa 0-ból álló szótól való távolsága
+            0110 -> 2, 1110 -> 3, 0000 -> 0
+            Tehát itt a 0-tól eltérő karakterek száma
+
+    Kódra:
+        Egy C kód Hamming-súlya a nem nulla kódszavak súlyának MINIMUMA
+        (Fontos, hogy egy csupa 0 kódszót nem veszünk bele a minimumba)
+        A {0110, 1011, 1001} kód súlya 2, mivel a kódszvaka súlya 2, 3, 2 -> a minimum pedig 2
+        A {00, 11} kód súlya 2
+        Az összes n hosszú bináris szóból álló kód súlya 1
+
+
+    Minimális súlyú dekódolás
+
+        a hibás szót mindig a hozzá legközelebb eső kódszóra javítjuk
+        {00000, 00111, 11001, 11110} halmaz esetén
+        Ha 00101 hibás szó szerepel az üzenetben, akkor ez nem érvényes kódszó,
+        ezért a minimális súlyú dekódolás a hozzá legközelebbi kódszóra, a `00111`-re javítja
+
+    
+    t-hibajelző kód
+
+        Egy kódot t-hibajelzőnek nevezünk, ha bármely t hibát képes jelezni
+        Egy kódot PONTOSAN t-hibajelzőnek nevezünk, ha legfeljebb t hibát tud biztosan
+        észlelni, azaz van olyan t+1 hiba, amit már nem.
+
+        Egy d távolságú kód esetén a minimális súlyú dekódolást alkalmazva legfeljebb
+        d-1 hibát tudunk biztosan jelezni, így a kód egy pontosan (d-1) hibajelző kód
+
+
+    Paritásbites kód
+
+        A paritásbites kódot úgy kapjuk, hogy minden bináris (01) szót kiegészítünk
+        egy bittel, annak megfelelően, hogy a benne lévő 1-esek száma páros vagy páratlan.
+        
+        Párosra kiegészített paritásbites kódolás:
+            A cél, hogy a kódszóban az 1-esek száma mindig páros legyen.
+            ha az eredeti szóban páratlan sok 1-es van → 1-est írunk hozzá
+            (például `1011` → `10111`),
+            ha páros sok 1-es van → 0-t írunk hozzá.
+            (például `1001` → `10010`)
+    
+        Páratlanra kiegészített paritásbites kódolás:
+            A cél, hogy a kódszóban az 1-esek száma mindig páratlan legyen.
+            ha az eredeti szóban páros sok 1-es van → 1-est írunk hozzá
+            (például `1001` → `10011`),
+            ha páratlan sok 1-es van → 0-t írunk hozzá.
+            (például `1011` → `10110`)
+
+
+    t-hibajavító kód
+
+        Egy kódot t-hibajavítónak nevezünk, ha bármely t-hibát képes javítani
+        Egy kódot PONTOSAN t-hibajavítónak nevezünk, ha legfejlebb t-hibát tud
+        biztosan javítani, azaz van olyan t+1 hiba, amit már nem
+
+        Egy d távolságú kód esetént a minimális súlyú dekódolást alkalmazva legfeljebb
+        (d-1/2)alsóegészrész hibát tudunk biztosan javítani,
+        azaz a kód (d-1/2)alsóegészrész-hibajavító kód
+
+
+
+    Kétdimenziós paritásbites kódolás
+
+        Ha a szó karaktereit egy kétdimenziós tömbnek megfelelően írjuk fel,
+        majd a sorokat és utána az oszlopokat kiegészítjük paritásbittel,
+        akkor megkapjuk a kétdimenziós paritásbites kódolást.
+
+    A Hibajelző és hibajavító képesség kapcsolata
+
+        Általánosan elmondható, hogy k <= d-1/2 hibát javítunk, akkor már csak
+        d-k hibát tudunk jelezni.
+
+
+
+
+}
+
+
+
+Lineáris kódok{
+
+    Kód paraméterezése
+        Egy summa szimbólumhalmaz feletti C részhalmaza szumma^n kódot (n,M,d)q paraméterű
+        kódnak nevezünk, ha
+        n -> kódszavak hossza
+        M -> kódszavak száma
+        d -> kód hamming-távolsága
+        q -> az ábécé mérete (mi 01 dolgozunk)
+
+}
+
+
+
+
+
