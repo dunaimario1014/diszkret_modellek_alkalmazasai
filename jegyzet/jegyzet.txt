@@ -307,6 +307,35 @@ Diffie - Helman kulcs csere{
 
 }
 
+Lineáris kódok és hibakorlátozás{
+
+    sum^n(n,M,d), ahol
+    n -> kódszavak hossza
+    M -> kódszavak száma
+    d -> kód Hamming távolsága
+    q -> abc elemeinek száma, bináris kódnál q=2
+
+    A kód távolságából közvetlen kiolvasható annak hibakorlátozási képessége:
+    - A kód legfeljebb d-1 hibát képes jelezni és legfeljebb (d-1)/2 hibát képes javítani
+
+    példa:
+        Háromszoros ismétléses kód({000, 111})
+        - Paraméterei: (3, 2, 3)
+        Ötbites kód ({00000, 00111, 11001, 11110})
+        - Paraméterei: (5, 4, 3)
+
+
+    Blokk-kód:
+
+    injektív phi : sum^k -> sum^n függvény által definiált kód, a kódolás során
+    egy k hosszúságú üzenethez egy n hosszúságú kódszót rendelünk.
+
+    k: a hasznos karakterek száma
+    n-k: a hibajelzésre és javításra használt redundancia
+    A kódszavak száma a blok-kód esetén: M / q^k
+
+}
+
 
 
 Hibajavító kódolás{
@@ -335,6 +364,14 @@ Hibajavító kódolás{
         Kódra: 
 
 }
+Kérdések:{
+    Lineáris kongruencia megoldása a tulajdonságokra hagyatkozva, ahogy a videoban is volt?
+    https://www.youtube.com/watch?v=7W3Y4iYISRg
+
+    
+}
+
+
 
 
 
@@ -371,12 +408,6 @@ Az 5. feladat indoklása: mivel 1 = a futás vége, így feltételezem, hogy a k
 6. feladat: ez egy diofantikus egyenlet ax*by=c ahol pontosan akkor létezik c ha (a,b)|c (a,b) = 3 tehát nem lehetséges egész számokra ez az egyenlet
 
 
-7. 
-1 Hamis Ez csak azt bizonyítja, hogy a két szám relatív prím
-2 Igaz
-3 Igaz
-4 nem értem a kérdést, a relatív prímséget, csak konkrétan más számokhoz tudjuk vizsgálni, mit jelent az hogy páronként relatív prímek, azok biztosan relatív prímek?
-5 ugyanaz a kérdésem mint az előzőnél
 
 
 
@@ -598,3 +629,344 @@ K = B^xa mod p
 Egy Diffie–Hellman kulcscsere publikus paraméterei p = 13 és g = 2.
 Alice titkos kitevője xA = 2, Bob elküldött publikus értéke B = gxB mod p = 3.
 Mennyi a közös kulcs értéke? A legkisebb nemnegatív maradékot add meg.
+
+
+K = B^xa mod p
+
+9 mod 13 = 9
+
+
+11*9 = 99
+
+105 = 99 + 6
+
+5^105 = (5^99)^6 = 5^99      mod9
+
+
+
+Kérdés: Egy RSA rendszer publikus kulcsa (n, e) = (33, 3),
+ az üzenet m = 6. Mennyi a titkosított üzenet értéke?
+A legkisebb nemnegatív maradékot add meg.
+Válasz: 18
+
+n = 33
+e = 3
+m = 6
+d = ?
+c = ?
+phi(n) = 20
+3 * d =_ 1 mod 20
+d = 7
+c^7 =_ 6 mod 33
+
+c =_ m^e mod(n)
+
+
+c^7-6 mod 33
+
+c^d =_ m 
+
+
+
+
+
+
+Hibajavító kódolás{
+    
+    A kódszavak halmazát kódnak nevezzük
+
+    Fix hosszúságú kódszavakal foglalkozunk
+    0101 kódhoz 1010 kódot mérjük
+    
+    A legegyszerűbb hibakorlátozó kódkonstrukciók
+    közé tartozik az ismétléses-kód, ami esetén minden egyes kódszavat 
+        1<k-szor megismétlünk.
+    
+    Ismétléses kód:
+        Minden egyes karaktert k-szor tartalmaz
+        Ha k=3, akkor 010 -> 000111000
+
+
+    Hamming távolság
+
+    Kódszavakra:
+        Két n szó Hamming-távolságán azon pozíciók számát értjük,
+        ahol a két szó eltér egymástól
+
+        1010 1011 -> itt a hamming távolság 1
+
+    Egyenletes kódra:
+        Egy C egyenletes kód Hamming-Távolsága a PÁRONKÉNT különböző kódszavak
+        távolságának MINIMUMA
+
+        C = {0110, 1011, 1001}
+
+
+        d(0110, 1011) = 3
+        d(0110, 1001) = 2
+        d(1011, 1001) = 1
+
+        Így a d(C) = 1 
+
+
+    Hamming-súly
+    
+    Kódszavakra:
+
+        Egy C szó Hamming-súlya annak a csupa 0-ból álló szótól való távolsága
+            0110 -> 2, 1110 -> 3, 0000 -> 0
+            Tehát itt a 0-tól eltérő karakterek száma
+
+    Kódra:
+        Egy C kód Hamming-súlya a nem nulla kódszavak súlyának MINIMUMA
+        (Fontos, hogy egy csupa 0 kódszót nem veszünk bele a minimumba)
+        A {0110, 1011, 1001} kód súlya 2, mivel a kódszvaka súlya 2, 3, 2 -> a minimum pedig 2
+        A {00, 11} kód súlya 2
+        Az összes n hosszú bináris szóból álló kód súlya 1
+
+
+    Minimális súlyú dekódolás
+
+        a hibás szót mindig a hozzá legközelebb eső kódszóra javítjuk
+        {00000, 00111, 11001, 11110} halmaz esetén
+        Ha 00101 hibás szó szerepel az üzenetben, akkor ez nem érvényes kódszó,
+        ezért a minimális súlyú dekódolás a hozzá legközelebbi kódszóra, a `00111`-re javítja
+
+    
+    t-hibajelző kód
+
+        Egy kódot t-hibajelzőnek nevezünk, ha bármely t hibát képes jelezni
+        Egy kódot PONTOSAN t-hibajelzőnek nevezünk, ha legfeljebb t hibát tud biztosan
+        észlelni, azaz van olyan t+1 hiba, amit már nem.
+
+        Egy d távolságú kód esetén a minimális súlyú dekódolást alkalmazva legfeljebb
+        d-1 hibát tudunk biztosan jelezni, így a kód egy pontosan (d-1) hibajelző kód
+
+
+    Paritásbites kód
+
+        A paritásbites kódot úgy kapjuk, hogy minden bináris (01) szót kiegészítünk
+        egy bittel, annak megfelelően, hogy a benne lévő 1-esek száma páros vagy páratlan.
+        
+        Párosra kiegészített paritásbites kódolás:
+            A cél, hogy a kódszóban az 1-esek száma mindig páros legyen.
+            ha az eredeti szóban páratlan sok 1-es van → 1-est írunk hozzá
+            (például `1011` → `10111`),
+            ha páros sok 1-es van → 0-t írunk hozzá.
+            (például `1001` → `10010`)
+    
+        Páratlanra kiegészített paritásbites kódolás:
+            A cél, hogy a kódszóban az 1-esek száma mindig páratlan legyen.
+            ha az eredeti szóban páros sok 1-es van → 1-est írunk hozzá
+            (például `1001` → `10011`),
+            ha páratlan sok 1-es van → 0-t írunk hozzá.
+            (például `1011` → `10110`)
+
+
+    t-hibajavító kód
+
+        Egy kódot t-hibajavítónak nevezünk, ha bármely t-hibát képes javítani
+        Egy kódot PONTOSAN t-hibajavítónak nevezünk, ha legfejlebb t-hibát tud
+        biztosan javítani, azaz van olyan t+1 hiba, amit már nem
+
+        Egy d távolságú kód esetént a minimális súlyú dekódolást alkalmazva legfeljebb
+        (d-1/2)alsóegészrész hibát tudunk biztosan javítani,
+        azaz a kód (d-1/2)alsóegészrész-hibajavító kód
+
+
+
+    Kétdimenziós paritásbites kódolás
+
+        Ha a szó karaktereit egy kétdimenziós tömbnek megfelelően írjuk fel,
+        majd a sorokat és utána az oszlopokat kiegészítjük paritásbittel,
+        akkor megkapjuk a kétdimenziós paritásbites kódolást.
+
+    A Hibajelző és hibajavító képesség kapcsolata
+
+        Általánosan elmondható, hogy k <= d-1/2 hibát javítunk, akkor már csak
+        d-k hibát tudunk jelezni.
+
+
+
+
+}
+
+
+
+Lineáris kódok{
+
+    Kód paraméterezése
+        Egy summa szimbólumhalmaz feletti C részhalmaza szumma^n kódot (n,M,d)q paraméterű
+        kódnak nevezünk, ha
+        n -> kódszavak hossza
+        M -> kódszavak száma
+        d -> kód hamming-távolsága
+        q -> az ábécé mérete (mi 01 dolgozunk)
+
+    Blokk-kód
+        Egy olyan kódolási szabály, amely egy adott k(karakteres) hosszúságú üzenethez
+        egyértelműen hozzárendel egy hosszabb n(karakteres) kódszót ugyanazon abc-n
+        úgy, hogy a toldalék (n-k) darab ellenörző karakter segítségével a fogadó
+        észre tudja venni, vagy ki tudja javítani a hibákat.
+
+        példa:
+            k=4 bites üzenetet küldesz és a szabály az, hogy minden üzenet végére
+            teszel 1 ellenörző bitet úgy, hogy az 1-esek száma végül páros legyen
+            1011 az üzeneted, abból 10111 lesz
+
+            Miért Blokk kód ez?
+                Rögzített hosszúságok
+                    Minden 4 bites üzenetből egy 5 bites üzenet készül ugyanazon abc-n
+                Egyértelmű visszafejtés(injektivitás)
+                    Mivel a kódszó első $4$ bitje maga az eredeti üzenet,
+                    két különböző üzenet biztosan két különböző kódszót ad
+                Ellenörző többlet
+                    Az 5-4=1plusz bitet a kódoló szabály számolta ki az üzenetből;
+                    a fogadó ugyanezzel a szabállyal ellenőrzi
+                    a kapott szót, és ha páratlan sok 1-est lát benne, azonnal tudja, hogy hiba történt
+
+    Lineáris-kód
+        Egy zárt, önmagában kerek kódszó készlet
+        Ha bármely két érvényes kódszót összeadod, az eredmény mindig egy
+        érvényes kódszó lesz ugyanebből a szótárból
+
+        XOR művelet -> 0+0=0, 1+1=0, 1+0=1, 0+1=1
+
+        Példa:
+            Kód = {000, 101, 011, 110}
+            110 + 011 = 101
+            110 + 101 = 011
+            011 + 101 = 110
+            Ha bármelyiket önmagával adjuk össze,
+            000 lesz az eredmény – és ez is része a halmaznak
+
+            Mivel semmilyen összeadással nem tudunk „kilépni”
+            ebből a négy szóból, ez egy **lineáris kód**
+
+        Paraméterezése
+        [n,k,d]q
+        n -> n eleme N a kódszavak hossza
+        k -> k (k = dim(C)): a kód által kifeszített altér dimenziója, vagyis
+        a kód egy bázisának elemszáma (hány független kódszóból állítható elő a teljes kód)
+        d -> A kód Hamming-távolsága
+        q -> Az abc mérete (bináris kódnál q=2, Zp felett q=p)
+
+        Kapcsolat az (n, M, d)q jelöléssel
+        M -> a kódszavak száma
+        M = q^k
+
+        Egy C lineáris kód távolsága megegyezik a súlyával
+        d(C) = w(C)
+
+        C = {00000 01011, 10101, 11110} Z2^5,
+
+        Ez egy lineáris kód, mert tartalmazza a 00000 elemet,
+        és bármely két kódszó bitenkénti összege is a kódban marad
+
+        súly: w(C) = 3 = d(C) = távolság
+        n = 5 -> a kódszavak hossza
+        k = 2 -> a kód dimenziója
+        d = 3 -> a kód hamming-távolsága
+        q = 2 -> az abc mérete
+        M = 4 -> a kódszavak száma -> q^k = 2^2 = 4
+
+    Generátor Mátrix
+
+        A generátor mátrix (G) egy [n,k,d]q paraméterű lineáris kód kódoló mátrixa,
+        amely a kód egy k elemű bázisának szavait tartalmazza sorvektorokként egymás
+        alá írva.
+        Mérete -> k(sor)*n(oszlop) 
+        k-> dimenzió 
+        n-> a kódszavak hossza
+        rangja -> rank(G) = k
+
+        k elemű bázis -> k darab független kódszóból álló építőkészlet, amelyből
+        a kód összes többi szava kirakható összeadással, vagy skalárral való szorzással,
+        miközben a bázis egyetlen eleme sem állítható elő a többiből.
+
+        példa a bázisra:
+            {000, 110, 011, 101} k=2
+            Ennek egy lehetséges 2 elemű bázisa a: 110 és 011
+            000 = 0 * 110 + 0 * 011 vagy 110 + 110
+            110 = 1 * 110 + 0 * 011
+            011 = 0 * 110 + 1 * 011
+            101 = 1 * 110 + 1 * 011
+
+
+        Használat:
+
+            Üzenetek kódolása
+            gy k hosszú v üzenetvektorból úgy lesz $n$ hosszú kódszó,
+            hogy kiszámoljuk a G^T v szorzatot
+            Mivel a G^T oszlopai maguk a bázisszavak,
+            ez a szorzat pontosan a bázisszavaknak az üzenet karaktereivel súlyozott összegét adja
+        
+            Szisztematikus kódolás (standard alak)
+            A gyakorlatban a generátormátrix standard alakját használjuk legszívesebben,
+            amikor a mátrix egyik oldalán a k*k-s egységmátrix (Ik) áll,
+            a másikon pedig az ellenőrző karaktereket számító P blokk:
+            G = (Ik|P)$ vagy G = (P|Ik).
+
+            Ennek két nagy előnye van:
+            Az üzenet látható marad: A kódszó elején (vagy végén) változatlanul ott áll
+            maga az eredeti üzenet, és csak a maradék n-k ellenőrző karaktert számolja ki a P^T v szorzat.
+            Így ha hibátlan szó érkezik, dekódoláskor egyszerűen csak levágjuk az ellenőrző részt
+
+            Azonnali hibaellenőrző mátrix: Standard alakból keresgélés nélkül felírható
+            a hibaellenőrzésre használt H mátrix párja is (G = (Ik|P) esetén H = (-P^T|In-k))
+
+            Példa:
+                képzeljünk el egy 4 bites üzeneteket kódoló bináris rendszert
+                amely 2 ellenőrző bitet tesz az üzenet végére:
+                az 5. bit a páratlan sorszámú bitek összege (v1 + v3),
+                a 6. bit pedig a páros sorszámúaké (v2 + v4)
+
+                Ekkor a standard alakú generátormátrix:
+                |1 0 0 0 1 0|
+            G = |0 1 0 0 0 1| = (I4|P)
+                |0 0 1 0 1 0|
+                |0 0 0 1 0 1|
+                
+                A bal oldali 4*4-es egységmátrix (I4) gondoskodik arról,
+                hogy az üzenet első 4 bitje változatlan maradjon
+
+                A jobb oldali P blokk oszlopai pedig megmutatják,
+                mely üzenetbitek adódnak össze az 5. és a 6. ellenőrző bitbe
+
+                Itt transzponálunk, illetve megszorozzuk a mátrixot az oszlop vektorral
+
+                        |1 0 0 0|   |1|     |1|
+                G^T*v = |0 1 0 0|   |1|     |1|
+                        |0 0 1 0| * |0| =   |0|
+                        |0 0 0 1|   |1|     |1|
+                        |1 0 1 0|           |1|
+                        |0 1 0 1|           |0|
+
+
+    Hibaellenörző Mátrix
+        Mire való A fogadó oldalon ezzel ellenőrizzük, hogy egy kapott c szó érvényes kódszó-e.
+        A c pontosan akkor kódszó, ha H * c = 0 (a szorzat csupa nulla oszlopvektor)
+
+        Mit jelent A kódot n - k darab független egyenlettel (ellenőrző szabállyal) írja le:
+        a H sorai az egyenletek együtthatói
+
+        Mérete és feltételei Egy [n, k, d] paraméterű kódnál H mérete (n - k) x n.
+        Teljesül rá, hogy H * G^T = 0 (ahol G^T a generátormátrix transzponáltja),
+        és a rangja n - k (a sorai függetlenek)
+
+        Kapcsolat a távolsággal: A H mátrixban van d darab lineárisan összefüggő oszlop,
+        de bármely d - 1 oszlopa független
+
+        Felírás standard alakból:
+        Ha G = (I | P), akkor H = (-P^T | I)
+        (bináris kódnál a mínusz elhagyható, tehát (P^T | I)).
+        Ha G = (P | I), akkor H = (I | -P^T)
+
+        Példa: 3 adatbites, páros paritásbites kódnál (n = 4, k = 3) H = (1 1 1 1)
+
+}       
+
+
+
+
+
