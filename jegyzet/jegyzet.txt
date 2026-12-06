@@ -777,7 +777,168 @@ Lineáris kódok{
         d -> kód hamming-távolsága
         q -> az ábécé mérete (mi 01 dolgozunk)
 
-}
+    Blokk-kód
+        Egy olyan kódolási szabály, amely egy adott k(karakteres) hosszúságú üzenethez
+        egyértelműen hozzárendel egy hosszabb n(karakteres) kódszót ugyanazon abc-n
+        úgy, hogy a toldalék (n-k) darab ellenörző karakter segítségével a fogadó
+        észre tudja venni, vagy ki tudja javítani a hibákat.
+
+        példa:
+            k=4 bites üzenetet küldesz és a szabály az, hogy minden üzenet végére
+            teszel 1 ellenörző bitet úgy, hogy az 1-esek száma végül páros legyen
+            1011 az üzeneted, abból 10111 lesz
+
+            Miért Blokk kód ez?
+                Rögzített hosszúságok
+                    Minden 4 bites üzenetből egy 5 bites üzenet készül ugyanazon abc-n
+                Egyértelmű visszafejtés(injektivitás)
+                    Mivel a kódszó első $4$ bitje maga az eredeti üzenet,
+                    két különböző üzenet biztosan két különböző kódszót ad
+                Ellenörző többlet
+                    Az 5-4=1plusz bitet a kódoló szabály számolta ki az üzenetből;
+                    a fogadó ugyanezzel a szabállyal ellenőrzi
+                    a kapott szót, és ha páratlan sok 1-est lát benne, azonnal tudja, hogy hiba történt
+
+    Lineáris-kód
+        Egy zárt, önmagában kerek kódszó készlet
+        Ha bármely két érvényes kódszót összeadod, az eredmény mindig egy
+        érvényes kódszó lesz ugyanebből a szótárból
+
+        XOR művelet -> 0+0=0, 1+1=0, 1+0=1, 0+1=1
+
+        Példa:
+            Kód = {000, 101, 011, 110}
+            110 + 011 = 101
+            110 + 101 = 011
+            011 + 101 = 110
+            Ha bármelyiket önmagával adjuk össze,
+            000 lesz az eredmény – és ez is része a halmaznak
+
+            Mivel semmilyen összeadással nem tudunk „kilépni”
+            ebből a négy szóból, ez egy **lineáris kód**
+
+        Paraméterezése
+        [n,k,d]q
+        n -> n eleme N a kódszavak hossza
+        k -> k (k = dim(C)): a kód által kifeszített altér dimenziója, vagyis
+        a kód egy bázisának elemszáma (hány független kódszóból állítható elő a teljes kód)
+        d -> A kód Hamming-távolsága
+        q -> Az abc mérete (bináris kódnál q=2, Zp felett q=p)
+
+        Kapcsolat az (n, M, d)q jelöléssel
+        M -> a kódszavak száma
+        M = q^k
+
+        Egy C lineáris kód távolsága megegyezik a súlyával
+        d(C) = w(C)
+
+        C = {00000 01011, 10101, 11110} Z2^5,
+
+        Ez egy lineáris kód, mert tartalmazza a 00000 elemet,
+        és bármely két kódszó bitenkénti összege is a kódban marad
+
+        súly: w(C) = 3 = d(C) = távolság
+        n = 5 -> a kódszavak hossza
+        k = 2 -> a kód dimenziója
+        d = 3 -> a kód hamming-távolsága
+        q = 2 -> az abc mérete
+        M = 4 -> a kódszavak száma -> q^k = 2^2 = 4
+
+    Generátor Mátrix
+
+        A generátor mátrix (G) egy [n,k,d]q paraméterű lineáris kód kódoló mátrixa,
+        amely a kód egy k elemű bázisának szavait tartalmazza sorvektorokként egymás
+        alá írva.
+        Mérete -> k(sor)*n(oszlop) 
+        k-> dimenzió 
+        n-> a kódszavak hossza
+        rangja -> rank(G) = k
+
+        k elemű bázis -> k darab független kódszóból álló építőkészlet, amelyből
+        a kód összes többi szava kirakható összeadással, vagy skalárral való szorzással,
+        miközben a bázis egyetlen eleme sem állítható elő a többiből.
+
+        példa a bázisra:
+            {000, 110, 011, 101} k=2
+            Ennek egy lehetséges 2 elemű bázisa a: 110 és 011
+            000 = 0 * 110 + 0 * 011 vagy 110 + 110
+            110 = 1 * 110 + 0 * 011
+            011 = 0 * 110 + 1 * 011
+            101 = 1 * 110 + 1 * 011
+
+
+        Használat:
+
+            Üzenetek kódolása
+            gy k hosszú v üzenetvektorból úgy lesz $n$ hosszú kódszó,
+            hogy kiszámoljuk a G^T v szorzatot
+            Mivel a G^T oszlopai maguk a bázisszavak,
+            ez a szorzat pontosan a bázisszavaknak az üzenet karaktereivel súlyozott összegét adja
+        
+            Szisztematikus kódolás (standard alak)
+            A gyakorlatban a generátormátrix standard alakját használjuk legszívesebben,
+            amikor a mátrix egyik oldalán a k*k-s egységmátrix (Ik) áll,
+            a másikon pedig az ellenőrző karaktereket számító P blokk:
+            G = (Ik|P)$ vagy G = (P|Ik).
+
+            Ennek két nagy előnye van:
+            Az üzenet látható marad: A kódszó elején (vagy végén) változatlanul ott áll
+            maga az eredeti üzenet, és csak a maradék n-k ellenőrző karaktert számolja ki a P^T v szorzat.
+            Így ha hibátlan szó érkezik, dekódoláskor egyszerűen csak levágjuk az ellenőrző részt
+
+            Azonnali hibaellenőrző mátrix: Standard alakból keresgélés nélkül felírható
+            a hibaellenőrzésre használt H mátrix párja is (G = (Ik|P) esetén H = (-P^T|In-k))
+
+            Példa:
+                képzeljünk el egy 4 bites üzeneteket kódoló bináris rendszert
+                amely 2 ellenőrző bitet tesz az üzenet végére:
+                az 5. bit a páratlan sorszámú bitek összege (v1 + v3),
+                a 6. bit pedig a páros sorszámúaké (v2 + v4)
+
+                Ekkor a standard alakú generátormátrix:
+                |1 0 0 0 1 0|
+            G = |0 1 0 0 0 1| = (I4|P)
+                |0 0 1 0 1 0|
+                |0 0 0 1 0 1|
+                
+                A bal oldali 4*4-es egységmátrix (I4) gondoskodik arról,
+                hogy az üzenet első 4 bitje változatlan maradjon
+
+                A jobb oldali P blokk oszlopai pedig megmutatják,
+                mely üzenetbitek adódnak össze az 5. és a 6. ellenőrző bitbe
+
+                Itt transzponálunk, illetve megszorozzuk a mátrixot az oszlop vektorral
+
+                        |1 0 0 0|   |1|     |1|
+                G^T*v = |0 1 0 0|   |1|     |1|
+                        |0 0 1 0| * |0| =   |0|
+                        |0 0 0 1|   |1|     |1|
+                        |1 0 1 0|           |1|
+                        |0 1 0 1|           |0|
+
+
+    Hibaellenörző Mátrix
+        Mire való A fogadó oldalon ezzel ellenőrizzük, hogy egy kapott c szó érvényes kódszó-e.
+        A c pontosan akkor kódszó, ha H * c = 0 (a szorzat csupa nulla oszlopvektor)
+
+        Mit jelent A kódot n - k darab független egyenlettel (ellenőrző szabállyal) írja le:
+        a H sorai az egyenletek együtthatói
+
+        Mérete és feltételei Egy [n, k, d] paraméterű kódnál H mérete (n - k) x n.
+        Teljesül rá, hogy H * G^T = 0 (ahol G^T a generátormátrix transzponáltja),
+        és a rangja n - k (a sorai függetlenek)
+
+        Kapcsolat a távolsággal: A H mátrixban van d darab lineárisan összefüggő oszlop,
+        de bármely d - 1 oszlopa független
+
+        Felírás standard alakból:
+        Ha G = (I | P), akkor H = (-P^T | I)
+        (bináris kódnál a mínusz elhagyható, tehát (P^T | I)).
+        Ha G = (P | I), akkor H = (I | -P^T)
+
+        Példa: 3 adatbites, páros paritásbites kódnál (n = 4, k = 3) H = (1 1 1 1)
+
+}       
 
 
 
