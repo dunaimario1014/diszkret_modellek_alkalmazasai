@@ -309,17 +309,30 @@ Diffie - Helman kulcs csere{
 
 
 
-Kérdések:{
-    Lineáris kongruencia megoldása a tulajdonságokra hagyatkozva, ahogy a videoban is volt?
-    https://www.youtube.com/watch?v=7W3Y4iYISRg
+Hibajavító kódolás{
 
-    
-}
+    Sigma halmaz elemeit karaktereknek nevezhetjük és magát a sigma halmazt pedig abc-nek.
+    Ekkor c Sigma+ feletti nem üres sorozat az kódszónak nevezhető 
+    {c1,c2,c3} = c nevezhető egy kódnak
 
-Jegyzet{
+    Simga = {0,1}
+    0101 eleme Simga+
 
-    legnagyobb közös osztó:
 
+    Ismétléses kód:
+    {(a a ... a) -> k-szor: a E Sigma}, k >=2 rögzített paraméter
+
+    pl Sigma={0,1} k=3
+    010 -> 000111000
+
+    legfejlebb k-1 hibát tudunk jelezni
+    k-1/2 alsóegészrész hibát tudunk javítani
+
+    Egyenletes kódok: minden a kódban szereplő kódszóra igaz az, hogy c hossza = n E N+
+
+    Hamming távolság:
+        Kódzsavakra: d(u,v)
+        Kódra: 
 
 }
 
