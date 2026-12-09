@@ -192,15 +192,15 @@ Euler-fermat-tétel{
 
     3.phi(11) = 10
     
-    1. 51**12 mod 11
+    1. 5112 mod 11
 
-    2. 51 mod 11 = 7 -> 7**12 mod 11
+    2. 51 mod 11 = 7 -> 712 mod 11
 
-    4. 7**(1* 10 + 2)
+    4. 7(1* 10 + 2)
 
-    5. 7**1 *phi(11) * 7**2
+    5. 71 *phi(11) * 72
 
-    6. (7**phi(11))**1 * 7**2
+    6. (7phi(11))1 * 72
 
     7. 
 
@@ -338,32 +338,6 @@ Lineáris kódok és hibakorlátozás{
 
 
 
-Hibajavító kódolás{
-
-    Sigma halmaz elemeit karaktereknek nevezhetjük és magát a sigma halmazt pedig abc-nek.
-    Ekkor c Sigma+ feletti nem üres sorozat az kódszónak nevezhető 
-    {c1,c2,c3} = c nevezhető egy kódnak
-
-    Simga = {0,1}
-    0101 eleme Simga+
-
-
-    Ismétléses kód:
-    {(a a ... a) -> k-szor: a E Sigma}, k >=2 rögzített paraméter
-
-    pl Sigma={0,1} k=3
-    010 -> 000111000
-
-    legfejlebb k-1 hibát tudunk jelezni
-    k-1/2 alsóegészrész hibát tudunk javítani
-
-    Egyenletes kódok: minden a kódban szereplő kódszóra igaz az, hogy c hossza = n E N+
-
-    Hamming távolság:
-        Kódzsavakra: d(u,v)
-        Kódra: 
-
-}
 Kérdések:{
     Lineáris kongruencia megoldása a tulajdonságokra hagyatkozva, ahogy a videoban is volt?
     https://www.youtube.com/watch?v=7W3Y4iYISRg
@@ -730,7 +704,7 @@ Hibajavító kódolás{
         a hibás szót mindig a hozzá legközelebb eső kódszóra javítjuk
         {00000, 00111, 11001, 11110} halmaz esetén
         Ha 00101 hibás szó szerepel az üzenetben, akkor ez nem érvényes kódszó,
-        ezért a minimális súlyú dekódolás a hozzá legközelebbi kódszóra, a `00111`-re javítja
+        ezért a minimális súlyú dekódolás a hozzá legközelebbi kódszóra, a 00111-re javítja
 
     
     t-hibajelző kód
@@ -751,16 +725,16 @@ Hibajavító kódolás{
         Párosra kiegészített paritásbites kódolás:
             A cél, hogy a kódszóban az 1-esek száma mindig páros legyen.
             ha az eredeti szóban páratlan sok 1-es van → 1-est írunk hozzá
-            (például `1011` → `10111`),
+            (például 1011 → 10111),
             ha páros sok 1-es van → 0-t írunk hozzá.
-            (például `1001` → `10010`)
+            (például 1001 → 10010)
     
         Páratlanra kiegészített paritásbites kódolás:
             A cél, hogy a kódszóban az 1-esek száma mindig páratlan legyen.
             ha az eredeti szóban páros sok 1-es van → 1-est írunk hozzá
-            (például `1001` → `10011`),
+            (például 1001 → 10011),
             ha páratlan sok 1-es van → 0-t írunk hozzá.
-            (például `1011` → `10110`)
+            (például 1011 → 10110)
 
 
     t-hibajavító kód
@@ -841,7 +815,7 @@ Lineáris kódok{
             000 lesz az eredmény – és ez is része a halmaznak
 
             Mivel semmilyen összeadással nem tudunk „kilépni”
-            ebből a négy szóból, ez egy **lineáris kód**
+            ebből a négy szóból, ez egy lineáris kód
 
         Paraméterezése
         [n,k,d]q
@@ -963,6 +937,14 @@ Lineáris kódok{
         Ha G = (P | I), akkor H = (I | -P^T)
 
         Példa: 3 adatbites, páros paritásbites kódnál (n = 4, k = 3) H = (1 1 1 1)
+
+        Hibaészlelés és javítás (szindróma):
+        Ha az elküldött c szóhoz e hiba adódik (c' = c + e),
+        akkor H * c' = H * e (mert H * c = 0 kiesik).
+        Ezt a H * c' vektort hívjuk szindrómának — ez csak a hibától függ, az eredeti kódszótól nem[11].
+        Ha H * c' != 0, a szindrómát kikeresve egy előre elkészített (H * e, e) táblázatból megkapjuk az e hibavektort, és a javított szó c = c' - e (binárisan c' + e)
+
+        
 
 }       
 
